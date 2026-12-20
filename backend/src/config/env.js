@@ -7,7 +7,7 @@ const required = (name) => {
 };
 
 module.exports = {
-  port: Number(required("EXPRESS_PORT")),
+  port: Number(process.env.PORT || required("EXPRESS_PORT")),
   mongoUrl: required("MONGO_URL"),
   dbName: required("DB_NAME"),
   corsOrigins: (process.env.CORS_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean),

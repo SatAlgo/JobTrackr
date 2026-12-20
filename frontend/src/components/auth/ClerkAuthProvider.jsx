@@ -13,7 +13,7 @@ const appearance = {
   },
 };
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").replace(/\/$/, "");
 
 // Starts Clerk from the backend's runtime config, so deploy's live keys need no rebuild.
 export default function ClerkAuthProvider({ children }) {
@@ -36,6 +36,7 @@ export default function ClerkAuthProvider({ children }) {
     return () => { cancelled = true; };
   }, []);
 
+  if (!BACKEND_URL) return <p style={{ padding: 24 }}>Configuration error: REACT_APP_BACKEND_URL is not set.</p>;
   if (unavailable) return <p style={{ padding: 24 }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config) return null;
   return (

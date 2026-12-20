@@ -24,7 +24,7 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / ".env")
-NODE_URL = f"http://127.0.0.1:{os.environ['EXPRESS_PORT']}"
+NODE_URL = f"http://0.0.0.0:{os.environ['EXPRESS_PORT']}"
 HOP_HEADERS = {"host", "connection", "keep-alive", "transfer-encoding", "content-length", "content-encoding"}
 
 

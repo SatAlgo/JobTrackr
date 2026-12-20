@@ -1,7 +1,7 @@
 import axios from "axios";
 
-const client = axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL}/api`, timeout: 15000 });
-
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").replace(/\/$/, "");
+const client = axios.create({ baseURL: `${BACKEND_URL}/api`, timeout: 15000 });
 // Turns any axios error into a readable message (+ field errors from the API's VALIDATION_ERROR).
 export function parseError(err) {
   const apiError = err?.response?.data?.error;

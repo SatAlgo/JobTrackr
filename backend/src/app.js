@@ -26,7 +26,7 @@ function createApp({ verifyToken, corsOrigins = [], clerkPublishableKey = "", cl
     res.json({
       enabled: Boolean(clerkPublishableKey && clerkSecretKey),
       publishable_key: clerkPublishableKey,
-      proxy_url: clerkPublishableKey.startsWith("pk_live_") ? "/api/__clerk" : "",
+      proxy_url: "",
     });
   });
 
