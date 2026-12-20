@@ -1,0 +1,74 @@
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=general-sans@400,500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 240 20% 99%;
+        --foreground: 240 10% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 240 10% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 10% 3.9%;
+        --primary: 240 5.9% 10%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 240 6% 96%;
+        --secondary-foreground: 240 5.9% 10%;
+        --muted: 240 6% 96%;
+        --muted-foreground: 240 3.8% 46.1%;
+        --accent: 240 6% 95%;
+        --accent-foreground: 240 5.9% 10%;
+        --destructive: 347 77% 50%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 240 5.9% 90%;
+        --input: 240 5.9% 90%;
+        --ring: 221 83% 53%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+        font-family: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+    }
+    ::selection {
+        background: #18181b;
+        color: #fafafa;
+    }
+}
+
+@layer utilities {
+    .font-mono-num {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+    }
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground;
+    }
+    .grain::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .rise {
+        animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
