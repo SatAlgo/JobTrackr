@@ -12,8 +12,7 @@ function createApp({ verifyToken, corsOrigins = [], clerkPublishableKey = "", cl
   const app = express();
 
   app.disable("x-powered-by");
-    app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-  console.log("[cors] allowed origins:", JSON.stringify(corsOrigins));
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({ origin: corsOrigins.includes("*") || corsOrigins.length === 0 ? true : corsOrigins, credentials: false }));
   app.use(express.json({ limit: "100kb" }));
   if (logRequests) app.use(morgan("dev"));
@@ -27,7 +26,7 @@ function createApp({ verifyToken, corsOrigins = [], clerkPublishableKey = "", cl
     res.json({
       enabled: Boolean(clerkPublishableKey && clerkSecretKey),
       publishable_key: clerkPublishableKey,
-      proxy_url: "",
+      proxy_url: clerkPublishableKey.startsWith("pk_live_") ? "/api/__clerk" : "",
     });
   });
 

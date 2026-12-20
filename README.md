@@ -2,7 +2,16 @@
 
 A small full-stack app that solves a real problem: **keeping track of job applications** once a search grows past what a spreadsheet handles well. Users sign in, log every application (company, role, link, salary, notes), move it through a pipeline (Wishlist → Applied → Interviewing → Offer / Rejected) and see honest stats about their search.
 
+**Live demo:** https://freshersjobtrackr.vercel.app  |  **API:** https://jobtrackr-oeay.onrender.com/api/health
+*(The API runs on a free Render instance, so the first request after idle can take ~30 s.)*
+
 **Stack:** MongoDB · Express.js · React · Node.js (+ Mongoose, Zod, Clerk for sign-in, Tailwind/shadcn UI).
+
+## Screenshots
+
+> TODO: add 3-4 screenshots to `docs/screenshots/` and link them here (landing page, Kanban board, application detail sheet, stats cards).
+
+![Board](docs/screenshots/board.png)
 
 ---
 
@@ -15,13 +24,13 @@ A small full-stack app that solves a real problem: **keeping track of job applic
 | 3 | Move an application through stages (drag on the board or pick from the dropdown) | `PATCH /api/applications/:id/status` - every change is appended to `statusHistory` |
 | 4 | Search / filter by status / sort / switch Board ↔ Table | `GET /api/applications?q=&status=&sort=&page=&limit=` |
 | 5 | Open details (notes, job link, status timeline), edit, delete with confirmation | Side sheet, `PATCH` / `DELETE /api/applications/:id` |
-| 6 | Dashboard metrics: total, response rate, interview rate, offers + clickable per-stage counts |
+| 6 | Dashboard metrics: total, response rate, interview rate, offers + clickable per-stage counts | `GET /api/applications/stats` |
 | 7 | Follow-up reminders: set a follow-up date; due-today (amber) and overdue (red) apps are highlighted and listed in a banner | `followUpDate` field, compared to the browser's local date |
 | 8 | Sort order and Board/Table view are remembered across reloads | `localStorage` (`usePersistentState` hook) |
 | 9 | Applied date auto-fills with today when an app is added as, or moved to, Applied (never overwrites an existing date) | form prefill + client sends local date; server falls back to UTC today |
 | 10 | Empty board shows a short guide with an "Add your first application" button | `EmptyBoard.jsx` |
 | 11 | Interview checklist per application: rounds with date, questions asked and a "thank-you sent" tick; cards show pending thank-yous | `interviews[]` subdocuments, saved via `PATCH /api/applications/:id` |
-| 12 | Stale nudge: Applied-stage apps with no reply for 14+ days get an orange highlight and a "time to chase" banner (hidden if a future follow-up is planned) | computed client-side from applied date / status history | `GET /api/applications/stats` (Mongo aggregation over current status + status history) |
+| 12 | Stale nudge: Applied-stage apps with no reply for 14+ days get an orange highlight and a "time to chase" banner (hidden if a future follow-up is planned) | computed client-side from applied date / status history |
 
 **Metric definitions** - *submitted* = all applications except Wishlist.
 Response rate = apps that ever reached interview/offer/rejected ÷ submitted. Interview rate = apps that ever reached interview/offer ÷ submitted (based on status history).
@@ -47,7 +56,6 @@ backend/                      Express API (all business logic)
     controllers/              thin HTTP layer
     routes/                   URL → middleware chain → controller
   tests/applications.test.js  21 integration tests (node:test + supertest + real MongoDB)
-  server.py, clerk_auth.py    hosting bridge only (see "Known limitations")
 
 frontend/src/
   App.js                      routes + Clerk provider
@@ -146,7 +154,7 @@ CLERK_SECRET_KEY=sk_test_xxx
 
 ## 6. Known limitations
 
-- **Hosting bridge:** the hosting platform this was built on only starts a Python process on its API port, so `backend/server.py` launches the Express app as a child process and forwards `/api/*` to it (plus Clerk's production relay `/api/__clerk`). It contains no business logic; locally you run Express directly.
+- Free-tier hosting: the Render API sleeps when idle, so the first load can be slow.
 - Board/table load at most 100 applications at once (API supports pagination; UI pagination not built yet).
 - Drag-and-drop uses the native HTML5 API - works with a mouse; on touch devices use the status dropdown on each card.
 - Follow-up reminders are in-app highlights only (no email/push notification); no file attachments (CV per application) or CSV import/export yet.
