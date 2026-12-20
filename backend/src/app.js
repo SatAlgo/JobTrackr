@@ -12,7 +12,8 @@ function createApp({ verifyToken, corsOrigins = [], clerkPublishableKey = "", cl
   const app = express();
 
   app.disable("x-powered-by");
-  app.use(helmet());
+    app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+  console.log("[cors] allowed origins:", JSON.stringify(corsOrigins));
   app.use(cors({ origin: corsOrigins.includes("*") || corsOrigins.length === 0 ? true : corsOrigins, credentials: false }));
   app.use(express.json({ limit: "100kb" }));
   if (logRequests) app.use(morgan("dev"));
